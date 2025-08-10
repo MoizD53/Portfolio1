@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Moiz Dheela Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* New Hero Background */
+        .hero-section {
+            background: linear-gradient(
+                rgba(0, 0, 0, 0.6),
+                rgba(0, 0, 0, 0.6)
+            ),
+            url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80')
+            no-repeat center center / cover;
+        }
+
+        /* Typing animation for name */
+            .typing::after {
+            content: '';
+            animation: blink 1s infinite;
+}
+
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #06b6d4 }
+        }
+
+        /* Slide in for subtitle */
+        .slide-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 1.5s ease forwards;
+            animation-delay: 1s;
+        }
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .portfolio-item {
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        .portfolio-item img {
+            transition: transform 0.4s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        .portfolio-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            height: 3px;
+            width: 50%;
+            background-color: #06b6d4;
+            margin: 0.5rem auto 0;
+            border-radius: 3px;
+        }
+
+        footer {
+            background: linear-gradient(to right, #0f172a, #1e293b);
+        }
+        footer a {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        footer a:hover {
+            transform: scale(1.1);
+            color: #06b6d4;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <!-- Header & Hero Section -->
+    <header class="hero-section text-white h-screen flex flex-col items-center justify-center text-center p-4">
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 typing">
+            Moiz Dheela
+        </h1>
+        <p class="mb-8 text-lg md:text-xl slide-in">
+            Developer. Editor. Creator.
+        </p>
+        <a href="#portfolio" class="bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 px-8 rounded-full transition duration-300 text-lg">
+            A glance of my Work
+        </a>
+    </header>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="min-h-screen flex flex-col justify-center items-center bg-slate-100">
+        <div class="max-w-6xl w-full text-center">
+            <h2 class="text-4xl font-bold mb-4 text-slate-800">Portfolio</h2>
+            <div class="w-24 h-1 bg-cyan-500 mx-auto mb-12"></div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-center">
+
+                <!-- Certificates & Projects -->
+                <div class="portfolio-item group">
+                    <a href="https://drive.google.com/drive/folders/1J0nnz_JMLNrx_sj2wT6TqPQbtSzQVGuB" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" 
+                             alt="Web/Code Project" class="rounded-lg w-full h-64 object-cover" />
+                        <div class="p-4 bg-white rounded-b-lg">
+                            <h3 class="font-bold text-lg">Certificates & Projects</h3>
+                            <p class="text-sm text-gray-600">View my certifications and web/code-related projects.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- My Edits -->
+                <div class="portfolio-item group">
+                    <a href="https://drive.google.com/drive/folders/1JAK7kIsFAWGMFb_aJCKrSbaCAQOtbkGb" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80" 
+                             alt="My Edits" class="rounded-lg w-full h-64 object-cover" />
+                        <div class="p-4 bg-white rounded-b-lg">
+                            <h3 class="font-bold text-lg">My Edits</h3>
+                            <p class="text-sm text-gray-600">View my editing projects and creative work.</p>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact" class="bg-slate-800 text-white py-16 px-6 md:px-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Get In Touch</h2>
+            <p class="text-slate-300 mb-8">I'm currently looking for new opportunities. Feel free to reach out!</p>
+            <div class="flex justify-center items-center gap-8">
+                <a href="mailto:moizdhilawala99@gmail.com" class="text-2xl hover:text-cyan-400 transition duration-300"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/MoizD53" target="_blank" class="text-2xl hover:text-cyan-400 transition duration-300"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/moiz-dheela-7829bb31b/" target="_blank" class="text-2xl hover:text-cyan-400 transition duration-300"><i class="fab fa-linkedin"></i></a>
+                <a href="https://instagram.com/moiz_dheela" target="_blank" class="text-2xl hover:text-cyan-400 transition duration-300"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
